@@ -1,0 +1,111 @@
+#s|be|be動詞（am / is / are）
+I am a student.|わたしは せいとです。
+You are very kind.|あなたは とても しんせつです。
+This is my desk.|これは わたしの つくえです。
+That is a big tree.|あれは 大きな 木です。
+He is my brother.|かれは わたしの きょうだいです。
+She is a good singer.|かのじょは じょうずな かしゅです。
+It is very hot today.|きょうは とても あついです。
+We are good friends.|わたしたちは なかよしです。
+They are my classmates.|かれらは わたしの クラスメイトです。
+My mother is a nurse.|わたしの ははは かんごしです。
+These are my books.|これらは わたしの 本です。
+I am not hungry.|わたしは おなかが すいていません。
+He is not at home.|かれは 家に いません。
+Is this your bag?|これは あなたの かばんですか。
+Are you a soccer fan?|あなたは サッカーファンですか。
+#s|verb|一般動詞（I / you / we / they）
+I play tennis every day.|わたしは まいにち テニスを します。
+I like apples very much.|わたしは りんごが 大すきです。
+We go to school by bus.|わたしたちは バスで 学校へ 行きます。
+They live in Tokyo.|かれらは 東京に すんでいます。
+You speak English well.|あなたは 英語を じょうずに 話します。
+I have a new bike.|わたしは 新しい じてんしゃを もっています。
+I get up at six.|わたしは 6時に おきます。
+We eat lunch at noon.|わたしたちは お昼に ひるごはんを 食べます。
+I do not like milk.|わたしは ぎゅうにゅうが すきでは ありません。
+They do not play baseball.|かれらは やきゅうを しません。
+Do you like music?|あなたは 音楽が すきですか。
+Do they study English?|かれらは 英語を べんきょうしますか。
+#s|3rd|三人称単数（he / she / it）
+He plays the piano.|かれは ピアノを ひきます。
+She likes strawberries.|かのじょは いちごが すきです。
+My father works at a bank.|わたしの ちちは ぎんこうで はたらいています。
+The cat sleeps on the sofa.|そのねこは ソファで ねます。
+She goes to the park.|かのじょは こうえんへ 行きます。
+He watches TV after dinner.|かれは ばんごはんの あとに テレビを 見ます。
+He does not eat fish.|かれは さかなを 食べません。
+She does not have a dog.|かのじょは 犬を かっていません。
+Does he like soccer?|かれは サッカーが すきですか。
+Does she play the guitar?|かのじょは ギターを ひきますか。
+#s|can|can（〜できる）
+I can swim very fast.|わたしは とても はやく およげます。
+He can play the violin.|かれは バイオリンを ひけます。
+She can speak Japanese.|かのじょは 日本語を 話せます。
+I cannot ride a bike.|わたしは じてんしゃに のれません。
+He can not cook well.|かれは じょうずに りょうりが できません。
+Can you help me?|てつだって くれますか。
+Can I use your pen?|あなたの ペンを つかっても いいですか。
+Can she sing this song?|かのじょは この歌を うたえますか。
+#s|ing|現在進行形（〜しています）
+I am reading a book.|わたしは 本を よんでいます。
+He is running in the park.|かれは こうえんで はしっています。
+She is cooking dinner now.|かのじょは いま ばんごはんを つくっています。
+They are playing soccer.|かれらは サッカーを しています。
+We are studying English.|わたしたちは 英語を べんきょうしています。
+The baby is sleeping.|あかちゃんが ねています。
+It is raining now.|いま 雨が ふっています。
+What are you doing?|あなたは 何を していますか。
+#s|order|命令文・Let's
+Open your textbook.|きょうかしょを ひらきなさい。
+Please close the door.|ドアを しめて ください。
+Look at the blackboard.|こくばんを 見なさい。
+Don't run in the classroom.|きょうしつで はしっては いけません。
+Be quiet, please.|しずかに して ください。
+Let's play together.|いっしょに あそびましょう。
+Let's go to the zoo.|どうぶつえんへ 行きましょう。
+Wash your hands.|手を あらいなさい。
+#s|wh|疑問詞
+What is this?|これは 何ですか。
+What time is it now?|いま 何時ですか。
+Who is that man?|あの男の人は だれですか。
+Where is my cap?|わたしの ぼうしは どこですか。
+Where do you live?|あなたは どこに すんでいますか。
+When is your birthday?|あなたの たんじょうびは いつですか。
+Whose pencil is this?|これは だれの えんぴつですか。
+Which do you want?|どちらが ほしいですか。
+How many books do you have?|本を 何さつ もっていますか。
+How much is this cake?|この ケーキは いくらですか。
+How old are you?|あなたは 何さいですか。
+How is the weather today?|きょうの 天気は どうですか。
+What color do you like?|何いろが すきですか。
+What sport do you play?|どんな スポーツを しますか。
+#s|prep|前置詞・場所
+The cat is on the table.|ねこは テーブルの 上に います。
+My bag is under the desk.|わたしの かばんは つくえの 下に あります。
+There is a pen in the box.|はこの 中に ペンが 1本 あります。
+I go to school at eight.|わたしは 8時に 学校へ 行きます。
+He plays tennis on Sunday.|かれは 日曜日に テニスを します。
+My birthday is in May.|わたしの たんじょうびは 5月です。
+She is standing by the door.|かのじょは ドアの そばに 立っています。
+I go with my sister.|わたしは しまいと いっしょに 行きます。
+The park is near my house.|こうえんは わたしの 家の 近くです。
+The ball is behind the chair.|ボールは いすの うしろに あります。
+#s|pron|代名詞・所有
+This is my house.|これは わたしの 家です。
+That bag is yours.|あの かばんは あなたのです。
+I know him very well.|わたしは かれを とても よく 知っています。
+Please help her.|かのじょを たすけて ください。
+Their house is very big.|かれらの 家は とても 大きいです。
+Our school is old.|わたしたちの 学校は ふるいです。
+Its name is Momo.|その 名前は モモです。
+#s|there|There is / There are
+There is a dog in the garden.|にわに 犬が 1ぴき います。
+There are five apples on the table.|テーブルの 上に りんごが 5こ あります。
+Is there a station near here?|この近くに えきは ありますか。
+There are many people in the park.|こうえんに たくさんの 人が います。
+#s|plural|ふくすう形
+I have two cats.|わたしは ねこを 2ひき かっています。
+She has three brothers.|かのじょには きょうだいが 3人 います。
+Look at those flowers.|あの 花たちを 見て。
+I want some cookies.|クッキーが いくつか ほしいです。

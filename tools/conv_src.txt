@@ -1,0 +1,40 @@
+How are you?|ごきげん いかがですか。|I'm fine, thank you.|It's a book.|At the station.
+What's your name?|お名前は 何ですか。|I'm Ken Sato.|It's Monday.|Yes, I do.
+How old are you?|何さいですか。|I'm eleven.|In the park.|It's mine.
+Where do you live?|どこに すんでいますか。|In Osaka.|At seven.|Yes, please.
+What time is it?|何時ですか。|It's three o'clock.|It's Tuesday.|In the box.
+What day is it today?|きょうは 何ようびですか。|It's Friday.|It's ten dollars.|By bike.
+Do you like dogs?|犬は すきですか。|Yes, I do.|It's my cat.|At school.
+Can you play the piano?|ピアノを ひけますか。|Yes, I can.|It's red.|On the desk.
+Whose bag is this?|これは だれの かばんですか。|It's mine.|Yes, it is.|At six.
+What color is your car?|あなたの 車は 何いろですか。|It's blue.|It's a car.|Very much.
+How many pens do you have?|ペンを 何本 もっていますか。|Three.|At home.|It's fine.
+Where is my cap?|わたしの ぼうしは どこですか。|On your bed.|Yes, I am.|Two dollars.
+What do you want for lunch?|お昼に 何が ほしいですか。|A sandwich, please.|In the morning.|He is my father.
+Who is that girl?|あの 女の子は だれですか。|She's my sister.|It's a dog.|On Sunday.
+When is your birthday?|たんじょうびは いつですか。|In April.|At the park.|Yes, please.
+How much is this book?|この本は いくらですか。|Five hundred yen.|It's Wednesday.|By train.
+Let's play soccer.|サッカーを しましょう。|That sounds good.|I'm eleven.|It's on the desk.
+Thank you very much.|どうも ありがとう。|You're welcome.|Good morning.|It's mine.
+Nice to meet you.|はじめまして。|Nice to meet you, too.|See you later.|It's Monday.
+Good night, Mom.|おやすみ、おかあさん。|Good night.|Thank you.|It's raining.
+How is the weather?|天気は どうですか。|It's sunny.|It's my bike.|At school.
+What are you doing?|何を していますか。|I'm reading a book.|Yes, I do.|It's blue.
+Do you have a pet?|ペットを かっていますか。|Yes, a rabbit.|At four o'clock.|In my bag.
+Where are you going?|どこへ 行くのですか。|To the library.|It's ten.|She is fine.
+Can I use your eraser?|けしゴムを つかっても いいですか。|Sure, here you are.|I'm a student.|On Sunday.
+What subject do you like?|どの きょうかが すきですか。|I like science.|It's Friday.|Two cats.
+Is this your notebook?|これは あなたの ノートですか。|Yes, it is.|At the zoo.|In August.
+How do you go to school?|どうやって 学校へ 行きますか。|By bike.|It's cold.|Three apples.
+What's for dinner?|ばんごはんは 何ですか。|Curry and rice.|In the park.|Yes, I can.
+Are you busy now?|いま いそがしいですか。|No, I'm free.|It's my pen.|On Monday.
+Excuse me.|すみません。|Yes, may I help you?|Good night.|I'm eleven.
+See you tomorrow.|また あした。|See you.|You're welcome.|It's a cat.
+Who is your teacher?|先生は だれですか。|Mr. Brown.|At seven.|In the box.
+What time do you get up?|何時に おきますか。|At six thirty.|It's Sunday.|By bus.
+Where is the post office?|ゆうびんきょくは どこですか。|Near the station.|It's five dollars.|Yes, I do.
+Do you play any sports?|何か スポーツを しますか。|Yes, I play tennis.|It's my book.|In May.
+Is your father a doctor?|おとうさんは いしゃですか。|No, he's a farmer.|At the beach.|Ten pencils.
+How was your weekend?|しゅうまつは どうでしたか。|It was fun.|It's a dog.|At school.
+Happy birthday!|たんじょうび おめでとう。|Thank you.|Good morning.|It's raining.
+May I come in?|入っても いいですか。|Yes, of course.|It's Tuesday.|Three cats.

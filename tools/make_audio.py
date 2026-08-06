@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+英語音声(mp3)を一括で作ります。
+
+じゅんび:  pip install edge-tts
+じっこう:  python tools/make_audio.py
+
+・すでにある mp3 は作りなおしません（とちゅうで止めても、もう一度実行すれば続きから）
+・8本ずつ同時に作るので、721個でだいたい 3〜6分です
+"""
+import asyncio
+import json
+import os
+import sys
+
+VOICE = "en-US-JennyNeural"   # 声を変えたいときはここ
+RATE = "-10%"                 # 少しゆっくり。ふつうの速さにするなら "+0%"
+PARALLEL = 8                  # 同時に作る数
+RETRY = 3                     # しっぱいしたときのやりなおし回数
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, "audio")
+
+try:
+    import edge_tts
+except ImportError:
+    print("\n[エラー] edge-tts が入っていません。さきに次を実行してください:")
+    print("    pip install edge-tts\n")
+    sys.exit(1)
+
+
+def load_manifest():
+    path = os.path.join(ROOT, "data", "audio_manifest.json")
+    if not os.path.exists(path):
+        print("\n[エラー] data/audio_manifest.json がありません。")
+        print("    さきに  python tools/build_data.py  を実行してください。\n")
+        sys.exit(1)
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+class Counter:
+    def __init__(self, total):
+        self.total = total
+        self.done = 0
+        self.made = 0
+        self.skip = 0
+        self.fail = []
+
+    def tick(self, kind, label=""):
+        self.done += 1
+        if kind == "made":
+            self.made += 1
+        elif kind == "skip":
+            self.skip += 1
+        else:
+            self.fail.append(label)
+        bar_len = 30
+        filled = int(bar_len * self.done / self.total)
+        bar = "#" * filled + "." * (bar_len - filled)
+        sys.stdout.write("\r  [%s] %d/%d  (新規 %d / スキップ %d / 失敗 %d)   "
+                         % (bar, self.done, self.total, self.made,
+                            self.skip, len(self.fail)))
+        sys.stdout.flush()
+
+
+async def one(item, sem, counter):
+    path = os.path.join(OUT, item["id"] + ".mp3")
+    if os.path.exists(path) and os.path.getsize(path) > 500:
+        counter.tick("skip")
+        return
+    async with sem:
+        for attempt in range(RETRY):
+            tmp = path + ".part"
+            try:
+                tts = edge_tts.Communicate(item["text"], VOICE, rate=RATE)
+                await tts.save(tmp)
+                if os.path.getsize(tmp) < 500:
+                    raise RuntimeError("ファイルが小さすぎます")
+                os.replace(tmp, path)
+                counter.tick("made")
+                return
+            except Exception:
+                if os.path.exists(tmp):
+                    try:
+                        os.remove(tmp)
+                    except OSError:
+                        pass
+                if attempt == RETRY - 1:
+                    counter.tick("fail", item["text"])
+                    return
+                await asyncio.sleep(1.5 * (attempt + 1))
+
+
+async def main():
+    os.makedirs(OUT, exist_ok=True)
+    items = load_manifest()
+    print("\n  声       : %s" % VOICE)
+    print("  はやさ   : %s" % RATE)
+    print("  作る数   : %d 個" % len(items))
+    print("  ほぞん先 : %s\n" % OUT)
+
+    counter = Counter(len(items))
+    sem = asyncio.Semaphore(PARALLEL)
+    await asyncio.gather(*[one(i, sem, counter) for i in items])
+
+    print("\n")
+    if counter.fail:
+        print("  %d 個だけ作れませんでした:" % len(counter.fail))
+        for t in counter.fail[:10]:
+            print("    - " + t)
+        if len(counter.fail) > 10:
+            print("    ...ほか %d 個" % (len(counter.fail) - 10))
+        print("\n  もう一度  python tools/make_audio.py  を実行すると、")
+        print("  足りない分だけ作りなおします。\n")
+    else:
+        total = sum(os.path.getsize(os.path.join(OUT, f))
+                    for f in os.listdir(OUT) if f.endswith(".mp3"))
+        print("  ぜんぶできました！  合計 %.1f MB\n" % (total / 1024 / 1024))
+
+
+if __name__ == "__main__":
+    if sys.platform.startswith("win"):
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+    asyncio.run(main())
