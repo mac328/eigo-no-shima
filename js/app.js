@@ -682,8 +682,18 @@
   /* =========================================================
      そうさの わりあて
      ========================================================= */
+  function goFullscreen() {
+    var el = document.documentElement;
+    var fn = el.requestFullscreen || el.webkitRequestFullscreen ||
+             el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (fn) { try { fn.call(el); } catch (e) {} }
+  }
+
   function bindAll() {
-    document.addEventListener('pointerdown', function () { Snd.unlock(); }, { once: true });
+    document.addEventListener('pointerdown', function () {
+      Snd.unlock();
+      goFullscreen();
+    }, { once: true });
 
     $('#goBtn').addEventListener('click', function () { Snd.SFX.tap(); startGame(false); });
     $('#reviseBtn').addEventListener('click', function () {
