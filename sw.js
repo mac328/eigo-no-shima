@@ -1,5 +1,5 @@
 /* オフラインでも あそべるように、ファイルを 端末に ためておきます */
-var VER = 'eigo-shima-v1';
+var VER = 'eigo-shima-v3';
 var SHELL = [
   './', './index.html', './manifest.json', './icon.svg',
   './css/style.css',

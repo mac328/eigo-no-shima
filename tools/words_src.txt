@@ -79,6 +79,7 @@ dinner|ばんごはん|🍽️
 doughnut|ドーナツ|🍩
 popcorn|ポップコーン|🍿
 noodle|めん|🍜
+honey|はちみつ|🍯
 #school|がっこう
 school|がっこう|🏫
 teacher|せんせい|🧑‍🏫

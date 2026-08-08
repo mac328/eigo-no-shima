@@ -93,6 +93,7 @@
     $('#coinNum').textContent = st.coins;
     $('#monNum').textContent = st.monsters.length;
     $('#mokoWrap').innerHTML = Mon.moko('idle');
+    drawPartner('#partnerHome', 'float');
 
     var msg;
     if (st.days === 0) msg = 'はじめまして！ ぼくは モコ。いっしょに ぼうけんしよう！';
@@ -114,6 +115,13 @@
       $('#daysLeft').hidden = true;
     }
     screen('home');
+  }
+
+  function drawPartner(sel, mood) {
+    var el = $(sel);
+    if (!el) return;
+    var id = Store.state.partner, m = id ? Mon.byId(id) : null;
+    el.innerHTML = m ? Mon.art(m, mood || 'float') : '';
   }
 
   /* =========================================================
@@ -351,6 +359,7 @@
     };
     Store.startDay();
     screen('game');
+    drawPartner('#partnerGame', 'float');
     startRound();
   }
 
@@ -420,6 +429,8 @@
       G.bestCombo = Math.max(G.bestCombo, G.combo);
       G.coins += 3 + Math.min(7, Math.floor(G.combo / 3) * 2);
       Snd.SFX.correct(G.combo);
+      drawPartner('#partnerGame', 'happy');
+      setTimeout(function () { drawPartner('#partnerGame', 'float'); }, 700);
       feedback(true, q);
       setTimeout(next, 1000);
     } else {
@@ -525,10 +536,10 @@
   var EGG_PRICE = 100;
 
   function hatchInto(el, m, isNew) {
-    el.innerHTML = Mon.svg(m, 'cheer') +
+    el.innerHTML = Mon.art(m, 'cheer') +
       '<div class="nm-name">' + esc(m.name) + '</div>' +
       '<div class="nm-tag">' + (isNew ? 'なかまに なった！ ' : 'ダブり → コイン +20 ') +
-      '・' + Mon.RARE_LABEL[m.rare] + '</div>';
+      '・' + Mon.TYPE[m.type].label + 'タイプ ・' + Mon.RARE_LABEL[m.rare] + '</div>';
   }
 
   function buyEgg() {
@@ -555,11 +566,41 @@
     buy.style.opacity = buy.disabled ? .45 : 1;
     $('#dexGrid').innerHTML = Mon.LIST.map(function (m) {
       if (owned.indexOf(m.id) >= 0) {
-        return '<div class="mon">' + Mon.svg(m, 'idle') + '<div class="nm">' + esc(m.name) + '</div></div>';
+        var star = Store.state.partner === m.id ? ' ★' : '';
+        return '<div class="mon" data-id="' + m.id + '">' + Mon.art(m, 'idle') +
+          '<div class="nm">' + esc(m.name) + star + '</div></div>';
       }
       return '<div class="mon locked"><div class="q">?</div><div class="nm">???</div></div>';
     }).join('');
+    $('#dexInfo').classList.remove('on');
     screen('dex');
+  }
+
+  function showMonInfo(id) {
+    var m = Mon.byId(id);
+    if (!m || Store.state.monsters.indexOf(id) < 0) return;
+    var t = Mon.TYPE[m.type];
+    $('#diArt').innerHTML = Mon.art(m, 'float');
+    $('#diNo').textContent = 'No.' + ('0' + m.id).slice(-2);
+    $('#diName').textContent = m.name;
+    $('#diTags').innerHTML =
+      '<span class="tag" style="background:' + t.color + '">' + t.em + ' ' + t.label + 'タイプ</span>' +
+      '<span class="tag rare">' + '★'.repeat(m.rare) + ' ' + Mon.RARE_LABEL[m.rare] + '</span>';
+    $('#diRows').innerHTML =
+      '<div><b>すきな たべもの</b>　<span class="en">' + esc(m.food) + '</span>（' + esc(m.foodJa) + '）</div>' +
+      '<div><b>すみか</b>　' + esc(m.home) + '</div>';
+    $('#diNote').textContent = m.note;
+    var pb = $('#partnerBtn');
+    var isP = Store.state.partner === m.id;
+    pb.textContent = isP ? 'あいぼう ちゅう ★' : 'あいぼうに する';
+    pb.classList.toggle('is', isP);
+    pb.dataset.id = m.id;
+    $('#dexInfo').classList.add('on');
+    var fw = null;
+    for (var i = 0; i < D.words.length; i++) {
+      if (D.words[i].en.toLowerCase() === m.food.toLowerCase()) { fw = D.words[i]; break; }
+    }
+    if (fw) Snd.say(fw.id, fw.en);
   }
 
   /* =========================================================
@@ -696,6 +737,22 @@
     });
     $('#dexBtn').addEventListener('click', function () { Snd.SFX.tap(); showDex(); });
     $('#buyEggBtn').addEventListener('click', function () { Snd.SFX.tap(); buyEgg(); });
+    $('#dexGrid').addEventListener('click', function (e) {
+      var el = e.target.closest('.mon');
+      if (el && el.dataset.id) { Snd.SFX.tap(); showMonInfo(+el.dataset.id); }
+    });
+    $('#diClose').addEventListener('click', function () {
+      Snd.SFX.tap(); $('#dexInfo').classList.remove('on');
+    });
+    $('#partnerBtn').addEventListener('click', function () {
+      var id = +this.dataset.id;
+      Store.state.partner = (Store.state.partner === id) ? null : id;
+      Store.saveNow();
+      Snd.SFX.coin(3);
+      showMonInfo(id);
+      showDex();
+      $('#dexInfo').classList.add('on');
+    });
     $$('.backHome').forEach(function (b) {
       b.addEventListener('click', function () { Snd.SFX.tap(); showHome(); });
     });

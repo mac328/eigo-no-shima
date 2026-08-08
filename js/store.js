@@ -23,7 +23,7 @@
     return {
       v: 1, created: today(), examDate: null,
       lastPlay: null, streak: 0, bestStreak: 0, days: 0,
-      coins: 0, monsters: [], eggDate: null,
+      coins: 0, monsters: [], eggDate: null, partner: null,
       srs: {}, intro: 0,
       totals: { q: 0, ok: 0 }, catStats: {}, log: [],
       sfx: true
