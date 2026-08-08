@@ -94,9 +94,27 @@ async def one(item, sem, counter):
                 await asyncio.sleep(1.5 * (attempt + 1))
 
 
+def clean_orphans(items):
+    """マニフェストに ない mp3 は もう使われないので 消します。
+    （単語を 直したときに 古い音声が 残らないように）"""
+    want = set(i["id"] + ".mp3" for i in items)
+    if not os.path.isdir(OUT):
+        return 0
+    gone = [f for f in os.listdir(OUT) if f.endswith(".mp3") and f not in want]
+    for f in gone:
+        try:
+            os.remove(os.path.join(OUT, f))
+        except OSError:
+            pass
+    return len(gone)
+
+
 async def main():
     os.makedirs(OUT, exist_ok=True)
     items = load_manifest()
+    n_gone = clean_orphans(items)
+    if n_gone:
+        print("\n  使われなくなった mp3 を %d 個 かたづけました" % n_gone)
     print("\n  声       : %s" % VOICE)
     print("  はやさ   : %s" % RATE)
     print("  作る数   : %d 個" % len(items))

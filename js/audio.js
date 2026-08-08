@@ -104,11 +104,7 @@
   /* =========================================================
      英語の音声
      ========================================================= */
-  var alias = {}, cache = {}, mp3Works = null, current = null;
-
-  function setAlias(a) { alias = a || {}; }
-
-  function fileId(id) { return alias[id] || id; }
+  var cache = {}, mp3Works = null, current = null;
 
   function speakFallback(text) {
     if (!global.speechSynthesis) return false;
@@ -128,7 +124,7 @@
     if (current) { try { current.pause(); } catch (e) {} }
     if (mp3Works === false) { speakFallback(text); return; }
 
-    var fid = fileId(id);
+    var fid = id;
     var a = cache[fid];
     if (!a) {
       a = new Audio('audio/' + fid + '.mp3');
@@ -148,7 +144,7 @@
   function prefetch(ids) {
     if (mp3Works === false) return;
     ids.forEach(function (id) {
-      var fid = fileId(id);
+      var fid = id;
       if (cache[fid]) return;
       var a = new Audio('audio/' + fid + '.mp3');
       a.preload = 'auto';
@@ -156,5 +152,5 @@
     });
   }
 
-  global.Snd = { SFX: SFX, say: say, prefetch: prefetch, setAlias: setAlias, unlock: unlock };
+  global.Snd = { SFX: SFX, say: say, prefetch: prefetch, unlock: unlock };
 })(window);

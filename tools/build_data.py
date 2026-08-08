@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-words_src.txt / sent_src.txt / conv_src.txt を読んで
-data/*.json と data/audio_manifest.json を書き出します。
+words_src.txt / sent_src.txt / conv_src.txt を読んで data/*.json を書き出します。
 
 使い方:  python tools/build_data.py
+
+【ID の決めかた】
+通し番号は使いません。単語や英文の中身から計算します。
+  ・レコードID (id)  … 単語なら「英語＋カテゴリ」から計算。学習記録のキーになります。
+  ・音声ID   (aid)  … 「英語」だけから計算。mp3 のファイル名になります。
+こうしておくと、あとから単語を途中に足しても
+ほかの単語の ID がズレません（＝音声も学習記録もこわれません）。
 """
+import hashlib
 import json
 import os
-import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -16,9 +22,13 @@ DATA = os.path.join(ROOT, "data")
 os.makedirs(DATA, exist_ok=True)
 
 
+def h(prefix, *parts):
+    key = "\u0001".join(p.strip().lower() for p in parts)
+    return prefix + hashlib.sha1(key.encode("utf-8")).hexdigest()[:10]
+
+
 def read_lines(name):
-    path = os.path.join(HERE, name)
-    with open(path, encoding="utf-8") as f:
+    with open(os.path.join(HERE, name), encoding="utf-8") as f:
         for raw in f:
             line = raw.rstrip("\n").strip()
             if line:
@@ -26,10 +36,7 @@ def read_lines(name):
 
 
 # ---------- 単語 ----------
-words = []
-cats = []
-cat_key = None
-n = 0
+words, cats, cat_key = [], [], None
 for line in read_lines("words_src.txt"):
     if line.startswith("#"):
         key, label = line[1:].split("|")
@@ -40,20 +47,14 @@ for line in read_lines("words_src.txt"):
     if len(parts) < 3:
         raise ValueError("単語の行がおかしいです: " + line)
     en, ja, emoji = parts[0], parts[1], parts[2]
-    n += 1
     words.append({
-        "id": "w%04d" % n,
-        "en": en,
-        "ja": ja,
-        "emoji": emoji,
-        "cat": cat_key,
+        "id": h("w", en, cat_key),
+        "aid": h("a", en),
+        "en": en, "ja": ja, "emoji": emoji, "cat": cat_key,
     })
 
 # ---------- 例文 ----------
-sentences = []
-grammars = []
-g_key = None
-n = 0
+sentences, grammars, g_key = [], [], None
 for line in read_lines("sent_src.txt"):
     if line.startswith("#s|"):
         _, key, label = line.split("|")
@@ -61,57 +62,56 @@ for line in read_lines("sent_src.txt"):
         grammars.append({"key": key, "label": label})
         continue
     en, ja = line.split("|", 1)
-    n += 1
-    sentences.append({
-        "id": "s%04d" % n,
-        "en": en,
-        "ja": ja,
-        "gram": g_key,
-    })
+    sentences.append({"id": h("s", en), "aid": h("a", en), "en": en, "ja": ja, "gram": g_key})
 
-# ---------- 会話（リスニング応答選択） ----------
+# ---------- 会話 ----------
 conversations = []
-n = 0
 for line in read_lines("conv_src.txt"):
     parts = line.split("|")
     if len(parts) != 5:
         raise ValueError("会話の行がおかしいです: " + line)
     q_en, q_ja, ok, ng1, ng2 = parts
-    n += 1
     conversations.append({
-        "id": "c%04d" % n,
-        "q": q_en,
-        "qJa": q_ja,
-        "choices": [ok, ng1, ng2],   # 0番が正解。出題時にシャッフルします
+        "id": h("c", q_en),
+        "aid": h("a", q_en),
+        "q": q_en, "qJa": q_ja,
+        "choices": [ok, ng1, ng2],          # 0番が正解。出題時にシャッフルします
+        "caid": [h("a", ok), h("a", ng1), h("a", ng2)],
     })
 
-# ---------- 音声マニフェスト ----------
-audio = []
+
+# ---------- ID の重複チェック ----------
+def check_unique(items, label):
+    seen = {}
+    for it in items:
+        if it["id"] in seen:
+            raise ValueError("%s の ID が重複しています: %s / %s"
+                             % (label, seen[it["id"]], it.get("en") or it.get("q")))
+        seen[it["id"]] = it.get("en") or it.get("q")
+
+
+check_unique(words, "単語")
+check_unique(sentences, "例文")
+check_unique(conversations, "会話")
+
+# ---------- 音声マニフェスト（同じ英文は 1ファイルに まとめる） ----------
+audio, seen = [], set()
+
+
+def add_audio(aid, text):
+    if aid not in seen:
+        seen.add(aid)
+        audio.append({"id": aid, "text": text})
+
+
 for w in words:
-    audio.append({"id": w["id"], "text": w["en"]})
+    add_audio(w["aid"], w["en"])
 for s in sentences:
-    audio.append({"id": s["id"], "text": s["en"]})
+    add_audio(s["aid"], s["en"])
 for c in conversations:
-    audio.append({"id": c["id"] + "q", "text": c["q"]})
+    add_audio(c["aid"], c["q"])
     for i, ch in enumerate(c["choices"]):
-        audio.append({"id": "%s%d" % (c["id"], i), "text": ch})
-
-# 同じ英文が重複していたら 1 つにまとめる（音声ファイルの節約）
-seen = {}
-dedup = []
-for a in audio:
-    key = a["text"].lower()
-    if key in seen:
-        continue
-    seen[key] = a["id"]
-    dedup.append(a)
-
-# 重複していた分は「どの mp3 を鳴らすか」の対応表にする
-alias = {}
-for a in audio:
-    key = a["text"].lower()
-    if seen[key] != a["id"]:
-        alias[a["id"]] = seen[key]
+        add_audio(c["caid"][i], ch)
 
 
 def dump(name, obj):
@@ -127,7 +127,12 @@ dump("categories.json", cats)
 dump("sentences.json", sentences)
 dump("grammars.json", grammars)
 dump("conversations.json", conversations)
-dump("audio_manifest.json", dedup)
-dump("audio_alias.json", alias)
-print("\n  音声ファイルの数: %d 個（重複を除いた数）" % len(dedup))
+dump("audio_manifest.json", audio)
+
+old = os.path.join(DATA, "audio_alias.json")
+if os.path.exists(old):
+    os.remove(old)
+    print("  audio_alias.json は不要になったので削除しました")
+
+print("\n  必要な音声ファイル: %d 個" % len(audio))
 print("  つぎは  python tools/make_audio.py  を実行してください。\n")

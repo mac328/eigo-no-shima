@@ -14,7 +14,7 @@
   /* =========================================================
      よみこみ
      ========================================================= */
-  var FILES = ['words', 'categories', 'sentences', 'grammars', 'conversations', 'audio_alias'];
+  var FILES = ['words', 'categories', 'sentences', 'grammars', 'conversations'];
 
   function boot() {
     var bar = $('#bootBar'), done = 0;
@@ -34,7 +34,6 @@
       .then(function () {
         bar.style.width = '100%';
         index();
-        Snd.setAlias(D.audio_alias);
         Snd.SFX.setOn(Store.state.sfx !== false);
         bindAll();
         setTimeout(function () { $('#boot').classList.remove('on'); showHome(); }, 250);
@@ -54,6 +53,12 @@
       byId[w.id] = w;
       (byCat[w.cat] = byCat[w.cat] || []).push(w);
     });
+    // いまの単語リストに ない学習記録は そうじします
+    var srs = Store.state.srs, dropped = 0;
+    for (var id in srs) {
+      if (!byId[id]) { delete srs[id]; dropped++; }
+    }
+    if (dropped) Store.saveNow();
   }
 
   /* =========================================================
@@ -244,9 +249,9 @@
       label: 'えを 見て、英語を えらぼう',
       emoji: w.emoji, text: w.ja, textCls: 'small',
       choices: shuffle([w].concat(d)).map(function (x) {
-        return { html: esc(x.en), cls: 'en', ok: x.id === w.id, say: [x.id, x.en] };
+        return { html: esc(x.en), cls: 'en', ok: x.id === w.id, say: [x.aid, x.en] };
       }),
-      answer: w.en, answerJa: w.ja, sayId: w.id, sayText: w.en
+      answer: w.en, answerJa: w.ja, sayId: w.aid, sayText: w.en
     };
   }
 
@@ -257,9 +262,9 @@
       label: '日本語に あう 英語は どれ？',
       text: w.ja,
       choices: shuffle([w].concat(d)).map(function (x) {
-        return { html: esc(x.en), cls: 'en', ok: x.id === w.id, say: [x.id, x.en] };
+        return { html: esc(x.en), cls: 'en', ok: x.id === w.id, say: [x.aid, x.en] };
       }),
-      answer: w.en, answerJa: w.ja, sayId: w.id, sayText: w.en
+      answer: w.en, answerJa: w.ja, sayId: w.aid, sayText: w.en
     };
   }
 
@@ -272,7 +277,7 @@
       choices: shuffle([w].concat(d)).map(function (x) {
         return { html: esc(x.ja), ok: x.id === w.id };
       }),
-      answer: w.en, answerJa: w.ja, sayId: w.id, sayText: w.en, autoPlay: true
+      answer: w.en, answerJa: w.ja, sayId: w.aid, sayText: w.en, autoPlay: true
     };
   }
 
@@ -285,7 +290,7 @@
       choices: shuffle([w].concat(d)).map(function (x) {
         return { html: '<span class="em">' + x.emoji + '</span>', ok: x.id === w.id };
       }),
-      answer: w.en, answerJa: w.ja, sayId: w.id, sayText: w.en, autoPlay: true
+      answer: w.en, answerJa: w.ja, sayId: w.aid, sayText: w.en, autoPlay: true
     };
   }
 
@@ -296,9 +301,9 @@
       label: 'しつもんを 聞いて、こたえを えらぼう',
       play: true, three: true,
       choices: order.map(function (i) {
-        return { html: esc(c.choices[i]), cls: 'en', ok: i === 0, say: [c.id + i, c.choices[i]] };
+        return { html: esc(c.choices[i]), cls: 'en', ok: i === 0, say: [c.caid[i], c.choices[i]] };
       }),
-      answer: c.choices[0], answerJa: c.qJa, sayId: c.id + 'q', sayText: c.q, autoPlay: true,
+      answer: c.choices[0], answerJa: c.qJa, sayId: c.aid, sayText: c.q, autoPlay: true,
       qJa: c.qJa, qEn: c.q
     };
   }
@@ -600,7 +605,7 @@
     for (var i = 0; i < D.words.length; i++) {
       if (D.words[i].en.toLowerCase() === m.food.toLowerCase()) { fw = D.words[i]; break; }
     }
-    if (fw) Snd.say(fw.id, fw.en);
+    if (fw) Snd.say(fw.aid, fw.en);
   }
 
   /* =========================================================
@@ -723,18 +728,8 @@
   /* =========================================================
      そうさの わりあて
      ========================================================= */
-  function goFullscreen() {
-    var el = document.documentElement;
-    var fn = el.requestFullscreen || el.webkitRequestFullscreen ||
-             el.mozRequestFullScreen || el.msRequestFullscreen;
-    if (fn) { try { fn.call(el); } catch (e) {} }
-  }
-
   function bindAll() {
-    document.addEventListener('pointerdown', function () {
-      Snd.unlock();
-      goFullscreen();
-    }, { once: true });
+    document.addEventListener('pointerdown', function () { Snd.unlock(); }, { once: true });
 
     $('#goBtn').addEventListener('click', function () { Snd.SFX.tap(); startGame(false); });
     $('#reviseBtn').addEventListener('click', function () {

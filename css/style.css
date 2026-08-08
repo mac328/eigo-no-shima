@@ -289,12 +289,16 @@ html, body {
 .mon {
   background: rgba(255,255,255,.9); border-radius: 1rem; padding: .5rem .3rem .4rem;
   text-align: center; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 .mon.locked { background: rgba(255,255,255,.13); }
-.mon .art { width: 5.4rem; height: 5.4rem; }
-.mon .nm { font-size: .98rem; font-weight: 700; color: var(--ink); }
+.mon .art { width: 100%; height: 5.4rem; margin: 0 auto; }
+.mon .nm { font-size: .98rem; font-weight: 700; color: var(--ink); width: 100%; }
 .mon.locked .nm { color: rgba(255,255,255,.5); }
-.mon.locked .q { font-size: 3rem; color: rgba(255,255,255,.35); font-family: var(--font-en); line-height: 5.2rem; }
+.mon.locked .q {
+  font-size: 3rem; color: rgba(255,255,255,.35); font-family: var(--font-en);
+  height: 5.4rem; display: flex; align-items: center; justify-content: center; width: 100%;
+}
 
 /* =========================================================
    ほごしゃページ
@@ -357,7 +361,7 @@ html, body {
 /* =========================================================
    モンスターの 絵と うごき
    ========================================================= */
-.art { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+.art { position: relative; display: grid; place-items: center; width: 100%; height: 100%; margin-inline: auto; }
 .art-in { width: 100%; height: 100%; display: grid; place-items: center; transform-origin: 50% 92%; }
 .art-in img {
   max-width: 100%; max-height: 100%; width: auto; height: auto;
