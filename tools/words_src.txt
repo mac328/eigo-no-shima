@@ -80,6 +80,8 @@ doughnut|ドーナツ|🍩
 popcorn|ポップコーン|🍿
 noodle|めん|🍜
 honey|はちみつ|🍯
+mushroom|きのこ|🍄
+nut|木のみ|🌰
 #school|がっこう
 school|がっこう|🏫
 teacher|せんせい|🧑‍🏫
@@ -245,7 +247,7 @@ sunny|はれの|☀️
 cloudy|くもりの|☁️
 rainy|あめの|🌧️
 snowy|ゆきの|❄️
-spring|はる|🌸
+spring|はる|🎏
 summer|なつ|🌻
 fall|あき|🍁
 winter|ふゆ|⛄
@@ -261,6 +263,9 @@ forest|もり|🌲
 beach|すなはま|🏖️
 island|しま|🏝️
 fire|ひ|🔥
+sand|すな|🏖️
+shell|かい|🐚
+bug|むし|🐛
 world|せかい|🌏
 #sport|スポーツ・おんがく
 soccer|サッカー|⚽
@@ -282,7 +287,7 @@ drum|ドラム|🥁
 song|うた|🎵
 team|チーム|🤝
 game|しあい・ゲーム|🎮
-ball|ボール|⚽
+ball|ボール|🥎
 sport|スポーツ|🏅
 #place|ばしょ
 house|いえ|🏠

@@ -26,22 +26,22 @@
       food: 'leaf', foodJa: 'は', home: 'ジャングルの 入り口',
       note: 'あたまの 葉っぱは 1日に 3まいずつ 生えかわる。ふるい葉は お守りとして 島の 子どもに くばられる。' },
     { id: 2, name: 'マグマロ', type: 'fire', rare: 2,
-      food: 'meat', foodJa: 'にく', home: '火山の ふもと',
+      food: 'fire', foodJa: 'ひ', home: '火山の ふもと',
       note: 'せなかの とげは おこると まっ赤に 光る。でも おなかが すいた ときも 光るので、島では よく まちがえられる。' },
     { id: 3, name: 'シェルル', type: 'water', rare: 1,
-      food: 'fish', foodJa: 'さかな', home: 'さんごの うみ',
+      food: 'shell', foodJa: 'かい', home: 'さんごの うみ',
       note: 'せなかに くっついた 貝と ヒトデは ぜんぶ 友だち。名前も 24こ ぜんぶ おぼえている。' },
     { id: 4, name: 'トゥカポ', type: 'wind', rare: 2,
-      food: 'banana', foodJa: 'バナナ', home: '高い 木の てっぺん',
+      food: 'bug', foodJa: 'むし', home: '高い 木の てっぺん',
       note: '大きな くちばしは 見た目より かるくて、中は ほとんど から。おかげで 1日 300キロも とべる。' },
     { id: 5, name: 'ヤシノミ', type: 'earth', rare: 1,
-      food: 'water', foodJa: 'みず', home: 'すなはまの ヤシの林',
+      food: 'rain', foodJa: 'あめ', home: 'すなはまの ヤシの林',
       note: 'かたい からの 中は ジュースで いっぱい。のどが かわいた 旅人に 自分から わけてあげる やさしい子。' },
     { id: 6, name: 'スミルカ', type: 'dark', rare: 2,
-      food: 'cake', foodJa: 'ケーキ', home: '海の そこの ほらあな',
+      food: 'star', foodJa: 'ほし', home: '海の そこの ほらあな',
       note: 'からだの もようは その日の きぶんで 形が 変わる。ハートの 形に なったら すごく きげんが いい しるし。' },
     { id: 7, name: 'サメガシラ', type: 'water', rare: 3,
-      food: 'egg', foodJa: 'たまご', home: 'そとうみの 岩場',
+      food: 'fish', foodJa: 'さかな', home: 'そとうみの 岩場',
       note: '島いちばんの やりの 名手。でも じつは 生きものを ねらわず、おちた ヤシの実を つきさして あそぶだけ。' },
     { id: 8, name: 'ハナビィ', type: 'grass', rare: 1,
       food: 'honey', foodJa: 'はちみつ', home: '丘の 花ばたけ',
@@ -50,49 +50,49 @@
       food: 'grass', foodJa: 'くさ', home: '山の しゃめん',
       note: 'せなかに 生えた ヤシの木は 200年 もの。この子の こうらは 島で いちばん ふるい「生きた 地図」と よばれている。' },
     { id: 10, name: 'ホムラ', type: 'fire', rare: 3,
-      food: 'tea', foodJa: 'おちゃ', home: '火山の 火口',
+      food: 'wind', foodJa: 'かぜ', home: '火山の 火口',
       note: '目を とじて すわっている あいだ、島じゅうの たき火が きえない。おこすと 3日 すねる。' },
     { id: 11, name: 'カメレオ', type: 'grass', rare: 2,
-      food: 'apple', foodJa: 'りんご', home: '木の みきの うら',
+      food: 'ant', foodJa: 'アリ', home: '木の みきの うら',
       note: 'まわりの 色に 化けられるが、うれしい ときだけ ぜったいに 金色に なってしまう。かくれんぼは よわい。' },
     { id: 12, name: 'モフユキ', type: 'ice', rare: 4,
-      food: 'ice cream', foodJa: 'アイスクリーム', home: '島で いちばん 高い 山の 上',
+      food: 'snow', foodJa: 'ゆき', home: '島で いちばん 高い 山の 上',
       note: '南の島に たった 1ぴきだけの 雪の なかま。この子が くしゃみを すると、島に 1年ぶんの 雨が ふる。' },
     { id: 13, name: 'ウシオ', type: 'earth', rare: 2,
-      food: 'milk', foodJa: 'ぎゅうにゅう', home: '風の とおる 高原',
+      food: 'cloud', foodJa: 'くも', home: '風の とおる 高原',
       note: 'からだの もようは 生まれた ときの 空の 形。おなじ もようの 子は 2ひきと いない。' },
     { id: 14, name: 'コケガメ', type: 'grass', rare: 1,
-      food: 'salad', foodJa: 'サラダ', home: 'しめった 森の 中',
+      food: 'mushroom', foodJa: 'きのこ', home: 'しめった 森の 中',
       note: 'こうらの コケは どんな けがも なおす 薬になる。ただし 本人が くすぐったがるので めったに とれない。' },
     { id: 15, name: 'ヨルバネ', type: 'dark', rare: 3,
-      food: 'grape', foodJa: 'ぶどう', home: 'ほらあなの 天じょう',
+      food: 'butterfly', foodJa: 'チョウ', home: 'ほらあなの 天じょう',
       note: 'まっくらでも 音だけで 30メートル先の 虫を 見つける。でも 首の 花かざりは 目で えらぶ。' },
     { id: 16, name: 'ティキチ', type: 'light', rare: 3,
-      food: 'bread', foodJa: 'パン', home: '島の まん中の 石だたみ',
+      food: 'sun', foodJa: 'たいよう', home: '島の まん中の 石だたみ',
       note: 'おめんは 生まれた ときから ついていて はずれない。じつは おめんの 下も おなじ 顔らしい。' },
     { id: 17, name: 'フグリン', type: 'water', rare: 1,
-      food: 'candy', foodJa: 'あめ', home: 'あさせの 海そうの かげ',
+      food: 'salt', foodJa: 'しお', home: 'あさせの 海そうの かげ',
       note: 'おどろくと 3ばいに ふくらむ。そのまま しばらく 元に もどれず、プカプカ 流されていく。' },
     { id: 18, name: 'ヒノカミ', type: 'fire', rare: 4,
-      food: 'soup', foodJa: 'スープ', home: 'ふるい まつりの 広場',
+      food: 'tree', foodJa: 'き', home: 'ふるい まつりの 広場',
       note: '手に した たいまつは 1000年 きえていない。島の 人は この火から 台所の 火を もらう ならわしがある。' },
     { id: 19, name: 'フラミィ', type: 'wind', rare: 1,
-      food: 'strawberry', foodJa: 'いちご', home: '夕やけの みずうみ',
+      food: 'flower', foodJa: 'はな', home: '夕やけの みずうみ',
       note: '1本足で 8時間 立ったまま ねむれる。しかも ねている あいだも 首を うごかして 星を 見ている。' },
     { id: 20, name: 'ヤドカーニ', type: 'water', rare: 1,
-      food: 'cookie', foodJa: 'クッキー', home: 'なみうちぎわ',
+      food: 'sand', foodJa: 'すな', home: 'なみうちぎわ',
       note: 'せおった 貝は これまで 12回 ひっこした もの。気に入った 貝が 見つかると 3日 かけて そうじする。' },
     { id: 21, name: 'ヒョウマル', type: 'wind', rare: 2,
-      food: 'chicken', foodJa: 'とりにく', home: '草原の 見はり岩',
+      food: 'meat', foodJa: 'にく', home: '草原の 見はり岩',
       note: '島で いちばん 足が はやい。ただし 走るのが たのしすぎて、よく 目てき地を とおりすぎる。' },
     { id: 22, name: 'エイシオ', type: 'water', rare: 3,
-      food: 'rice', foodJa: 'ごはん', home: 'ふかい うみの 青い みぞ',
+      food: 'water', foodJa: 'みず', home: 'ふかい うみの 青い みぞ',
       note: 'せなかの もようは 海の 地図。この子の 後ろを ついていくと、ぜったいに まいごに ならない。' },
     { id: 23, name: 'イノシン', type: 'earth', rare: 2,
-      food: 'potato', foodJa: 'じゃがいも', home: '森の おくの ぬかるみ',
+      food: 'nut', foodJa: '木のみ', home: '森の おくの ぬかるみ',
       note: 'はなで 地面を ほって、地下 1メートルの いもを 見つける。においだけで じゅくし ぐあいまで わかる。' },
     { id: 24, name: 'モリオウ', type: 'grass', rare: 4,
-      food: 'rain', foodJa: 'あめ', home: '島の いちばん おく',
+      food: 'moon', foodJa: 'つき', home: '島の いちばん おく',
       note: '島の すべての 木の おうさま。1年に 1回だけ 歩き、そのときに 島じゅうに たねを まいて まわる。' }
   ];
 
@@ -176,13 +176,16 @@
   }
 
   /* たまごから 出る子を えらぶ */
-  function roll(owned) {
-    var weight = { 1: 44, 2: 32, 3: 18, 4: 6 }, pool = [], i, k, w;
+  function roll(owned, newOnly) {
+    var weight = { 1: 44, 2: 32, 3: 18, 4: 6 }, pool = [], i, k, w, has;
     for (i = 0; i < LIST.length; i++) {
+      has = owned.indexOf(LIST[i].id) >= 0;
+      if (newOnly && has) continue;              // 買ったたまごは ダブらせない
       w = weight[LIST[i].rare];
-      if (owned.indexOf(LIST[i].id) >= 0) w = Math.max(1, Math.round(w * 0.15));
+      if (has) w = Math.max(1, Math.round(w * 0.15));
       for (k = 0; k < w; k++) pool.push(LIST[i]);
     }
+    if (!pool.length) return roll(owned, false); // ぜんぶ そろっていたら ふつうに
     return pool[Math.floor(Math.random() * pool.length)];
   }
 

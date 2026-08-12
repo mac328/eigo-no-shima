@@ -23,7 +23,7 @@
     return {
       v: 1, created: today(), examDate: null,
       lastPlay: null, streak: 0, bestStreak: 0, days: 0,
-      coins: 0, monsters: [], eggDate: null, partner: null,
+      coins: 0, monsters: [], eggDate: null, partner: null, shield: 1, shieldUsed: 0,
       srs: {}, intro: 0,
       totals: { q: 0, ok: 0 }, catStats: {}, log: [],
       sfx: true
@@ -143,14 +143,27 @@
   /* ---------- 1日1回のしめくくり ---------- */
   function startDay() {
     var t = today();
-    if (state.lastPlay === t) return { firstToday: false };
+    if (state.lastPlay === t) return { firstToday: false, saved: false };
     var gap = state.lastPlay ? diffDays(state.lastPlay, t) : 999;
-    state.streak = (gap === 1) ? state.streak + 1 : 1;
+    var saved = false;
+    if (gap === 1) {
+      state.streak++;
+    } else if (gap === 2 && state.shield > 0) {
+      // 1日 休んでも 「おまもり」が あれば つながります
+      state.shield--;
+      state.shieldUsed++;
+      state.streak++;
+      saved = true;
+    } else {
+      state.streak = 1;
+    }
     state.bestStreak = Math.max(state.bestStreak, state.streak);
+    // 7日 つづくたびに おまもりが 1つ もらえます（もてるのは 2つまで）
+    if (state.streak % 7 === 0 && state.shield < 2) state.shield++;
     state.lastPlay = t;
     state.days++;
     save();
-    return { firstToday: true };
+    return { firstToday: true, saved: saved };
   }
 
   function pushLog(q, ok) {

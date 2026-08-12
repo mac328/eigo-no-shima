@@ -80,6 +80,60 @@ for line in read_lines("conv_src.txt"):
     })
 
 
+# ---------- あなうめ（空所補充） ----------
+clozes, cgroups, cg_key = [], [], None
+for line in read_lines("cloze_src.txt"):
+    if line.startswith("#") and not line.startswith("#g|"):
+        continue
+    if line.startswith("#g|"):
+        _, key, label = line.split("|")
+        cg_key = key
+        cgroups.append({"key": key, "label": label})
+        continue
+    parts = line.split("|")
+    if len(parts) != 6:
+        raise ValueError("あなうめの行がおかしいです: " + line)
+    en, ja, ok, n1, n2, n3 = [x.strip() for x in parts]
+    if "{}" not in en:
+        raise ValueError("空所 {} がありません: " + line)
+    full = en.replace("{}", ok)
+    clozes.append({
+        "id": h("z", en),
+        "aid": h("a", full.replace('"', '')),
+        "q": en, "ja": ja, "full": full,
+        "choices": [ok, n1, n2, n3],       # 0番が正解。出題時にシャッフルします
+        "grp": cg_key,
+    })
+
+# ---------- ならびかえ（語順整序） ----------
+orders, ogroups, og_key = [], [], None
+for line in read_lines("order_src.txt"):
+    if line.startswith("#") and not line.startswith("#g|"):
+        continue
+    if line.startswith("#g|"):
+        _, key, label = line.split("|")
+        og_key = key
+        ogroups.append({"key": key, "label": label})
+        continue
+    parts = line.split("|")
+    if len(parts) < 2:
+        raise ValueError("ならびかえの行がおかしいです: " + line)
+    en, ja = parts[0].strip(), parts[1].strip()
+    body = en.rstrip("?.!")
+    tail = en[len(body):]
+    tokens = body.split()
+    if len(tokens) < 3:
+        raise ValueError("単語が少なすぎます: " + line)
+    if len(tokens) > 8:
+        raise ValueError("単語が多すぎます（8語まで）: " + line)
+    orders.append({
+        "id": h("o", en),
+        "aid": h("a", en),
+        "en": en, "ja": ja,
+        "tokens": tokens, "tail": tail,
+        "grp": og_key,
+    })
+
 # ---------- ID の重複チェック ----------
 def check_unique(items, label):
     seen = {}
@@ -93,6 +147,8 @@ def check_unique(items, label):
 check_unique(words, "単語")
 check_unique(sentences, "例文")
 check_unique(conversations, "会話")
+check_unique(clozes, "あなうめ")
+check_unique(orders, "ならびかえ")
 
 # ---------- 音声マニフェスト（同じ英文は 1ファイルに まとめる） ----------
 audio, seen = [], set()
@@ -112,6 +168,10 @@ for c in conversations:
     add_audio(c["aid"], c["q"])
     for i, ch in enumerate(c["choices"]):
         add_audio(c["caid"][i], ch)
+for z in clozes:
+    add_audio(z["aid"], z["full"].replace('"', ''))
+for o in orders:
+    add_audio(o["aid"], o["en"])
 
 
 def dump(name, obj):
@@ -127,6 +187,10 @@ dump("categories.json", cats)
 dump("sentences.json", sentences)
 dump("grammars.json", grammars)
 dump("conversations.json", conversations)
+dump("clozes.json", clozes)
+dump("cloze_groups.json", cgroups)
+dump("orders.json", orders)
+dump("order_groups.json", ogroups)
 dump("audio_manifest.json", audio)
 
 old = os.path.join(DATA, "audio_alias.json")

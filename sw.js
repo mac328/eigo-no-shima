@@ -1,11 +1,13 @@
 /* オフラインでも あそべるように、ファイルを 端末に ためておきます */
-var VER = 'eigo-shima-v4';
+var VER = 'eigo-shima-v6';
 var SHELL = [
   './', './index.html', './manifest.json', './icon.svg',
   './css/style.css',
   './js/monsters.js', './js/audio.js', './js/store.js', './js/app.js',
   './data/words.json', './data/categories.json', './data/sentences.json',
-  './data/grammars.json', './data/conversations.json'
+  './data/grammars.json', './data/conversations.json',
+  './data/clozes.json', './data/cloze_groups.json',
+  './data/orders.json', './data/order_groups.json'
 ];
 
 self.addEventListener('install', function (e) {

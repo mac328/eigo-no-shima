@@ -1,0 +1,104 @@
+# あなうめマシン（筆記 大問1）
+# 書き方: 英文（空所は {} ）| 和訳 | 正解 | 誤答1 | 誤答2 | 誤答3
+# ※ {} の位置に 正解が入ります。
+#g|prep_place|ばしょの ことば（in / on / under / by ...）
+The cat is {} the table.|ねこは テーブルの 上に います。|on|in|under|to
+My shoes are {} the bed.|くつは ベッドの 下に あります。|under|on|at|with
+There are ten pencils {} the box.|はこの 中に えんぴつが 10本 あります。|in|on|under|by
+Please sit {} me.|わたしの となりに すわって ください。|by|in|on|of
+The park is {} my house.|こうえんは わたしの 家の 近くです。|near|in|on|under
+The ball is {} the chair.|ボールは いすの うしろに あります。|behind|near|on|in
+The bank is {} the shop and the school.|ぎんこうは みせと 学校の あいだに あります。|between|near|behind|under
+I put the cup {} the desk.|コップを つくえの 上に おきました。|on|in|at|by
+Look at the bird {} the tree.|木の 上の 鳥を 見て。|in|of|to|for
+My father is {} the kitchen.|ちちは だいどころに います。|in|on|at|by
+The dog sleeps {} my bed.|犬は わたしの ベッドの 下で ねます。|under|on|in|near
+Come and stand {} the door.|ドアの そばに 立って きて。|by|of|for|from
+#g|prep_time|ときの ことば（at / on / in ...）
+I get up {} six o'clock.|わたしは 6時に おきます。|at|on|in|to
+We have a party {} Sunday.|日曜日に パーティーを します。|on|at|in|for
+My birthday is {} May.|わたしの たんじょうびは 5月です。|in|on|at|to
+School starts {} eight thirty.|学校は 8時半に はじまります。|at|on|in|by
+It is very cold {} winter.|冬は とても さむいです。|in|on|at|of
+I play soccer {} Saturday morning.|土曜日の 朝に サッカーを します。|on|at|in|by
+See you {} three o'clock.|3時に あいましょう。|at|on|in|for
+We go to the sea {} summer.|なつに 海へ 行きます。|in|on|at|by
+#g|prep_other|そのほかの ことば（with / for / from / to ...）
+I go to school {} my sister.|しまいと いっしょに 学校へ 行きます。|with|for|from|of
+This present is {} you.|この プレゼントは あなたの ためです。|for|with|from|at
+I am {} Japan.|わたしは 日本から 来ました。|from|to|for|with
+She goes {} the library every day.|かのじょは まいにち としょかんへ 行きます。|to|from|with|of
+Cut the cake {} a knife.|ナイフで ケーキを 切って。|with|for|from|to
+Thank you {} your letter.|お手紙 ありがとう。|for|to|with|from
+I write {} a pencil.|えんぴつで 書きます。|with|by|for|of
+He comes {} school at five.|かれは 5時に 学校から 帰ります。|from|to|at|in
+#g|wh|ぎもんの ことば（what / who / where ...）
+"{} is that boy?" "He is my brother."|「あの 男の子は だれ？」「わたしの きょうだいです。」|Who|What|Where|When
+"{} is my cap?" "It is on the bed."|「ぼうしは どこ？」「ベッドの 上だよ。」|Where|What|Who|How
+"{} is your birthday?" "In April."|「たんじょうびは いつ？」「4月です。」|When|Where|What|Who
+"{} is this?" "It is a dictionary."|「これは 何？」「じしょです。」|What|Who|Where|When
+"{} do you go to school?" "By bus."|「どうやって 学校へ 行くの？」「バスで。」|How|What|When|Where
+"{} bag is this?" "It is Ken's."|「これは だれの かばん？」「ケンのです。」|Whose|Who|What|Which
+"{} do you like, tea or milk?" "Tea, please."|「おちゃと ぎゅうにゅう、どちらが すき？」「おちゃを ください。」|Which|What|Who|Whose
+"{} books do you have?" "I have five."|「本を 何さつ もっているの？」「5さつです。」|How many|How much|How old|How long
+"{} is this cake?" "Three hundred yen."|「この ケーキは いくら？」「300円です。」|How much|How many|How old|How long
+"{} are you?" "I am eleven."|「何さいですか。」「11さいです。」|How old|How many|How much|How tall
+"{} is the weather today?" "It is sunny."|「きょうの 天気は どう？」「はれです。」|How|What|Where|When
+"{} time is it?" "It is nine o'clock."|「何時ですか。」「9時です。」|What|How|When|Which
+"{} do you live?" "In Fukui."|「どこに すんでいるの？」「福井です。」|Where|What|How|Who
+"{} color do you like?" "I like blue."|「何いろが すき？」「青が すきです。」|What|Who|How|Where
+"{} is the girl by the door?" "She is Emi."|「ドアの そばの 女の子は だれ？」「エミです。」|Who|What|Whose|Where
+"{} do you play tennis?" "On Sunday."|「いつ テニスを するの？」「日曜日です。」|When|Where|How|What
+#g|be|be動詞
+I {} a student.|わたしは せいとです。|am|is|are|be
+This {} my notebook.|これは わたしの ノートです。|is|am|are|be
+You {} very kind.|あなたは とても しんせつです。|are|is|am|be
+Ken and I {} good friends.|ケンと わたしは なかよしです。|are|is|am|be
+Those flowers {} beautiful.|あの 花たちは うつくしいです。|are|is|am|be
+My father {} a teacher.|ちちは 先生です。|is|am|are|be
+{} this your pen?|これは あなたの ペンですか。|Is|Are|Am|Do
+{} you hungry now?|いま おなかが すいていますか。|Are|Is|Am|Do
+#g|verb|うごきの ことば
+I {} tennis every day.|わたしは まいにち テニスを します。|play|plays|playing|played
+She {} the piano well.|かのじょは ピアノを じょうずに ひきます。|plays|play|playing|is
+He {} to school by bike.|かれは じてんしゃで 学校へ 行きます。|goes|go|going|is
+We {} lunch at noon.|わたしたちは お昼に ひるごはんを 食べます。|eat|eats|eating|is
+My mother {} dinner every evening.|ははは まいばん ばんごはんを つくります。|cooks|cook|cooking|is
+They {} in Tokyo.|かれらは 東京に すんでいます。|live|lives|living|is
+Ken {} TV after dinner.|ケンは ばんごはんの あとに テレビを 見ます。|watches|watch|watching|is
+I {} not like carrots.|わたしは にんじんが すきでは ありません。|do|does|am|is
+He {} not have a dog.|かれは 犬を かっていません。|does|do|is|are
+{} you like music?|あなたは 音楽が すきですか。|Do|Does|Are|Is
+{} she play the guitar?|かのじょは ギターを ひきますか。|Does|Do|Is|Are
+#g|ing|いま している ところ
+I am {} a book now.|わたしは いま 本を よんでいます。|reading|read|reads|to read
+She is {} dinner in the kitchen.|かのじょは だいどころで ばんごはんを つくっています。|cooking|cook|cooks|to cook
+The children {} playing in the park.|子どもたちは こうえんで あそんでいます。|are|is|am|do
+It {} raining now.|いま 雨が ふっています。|is|are|am|do
+He is {} in the pool.|かれは プールで およいでいます。|swimming|swim|swims|to swim
+#g|can|できる
+I {} swim very fast.|わたしは とても はやく およげます。|can|am|do|is
+She can {} the violin.|かのじょは バイオリンを ひけます。|play|plays|playing|to play
+{} you help me?|てつだって くれますか。|Can|Do|Are|Is
+He {} not ride a bike.|かれは じてんしゃに のれません。|can|do|is|are
+#g|pron|だれの・だれを
+This is {} bag.|これは わたしの かばんです。|my|I|me|mine
+That pen is {}.|あの ペンは あなたのです。|yours|your|you|yours'
+I know {} very well.|わたしは かれを とても よく 知っています。|him|he|his|he's
+Please help {}.|かのじょを たすけて ください。|her|she|hers|her's
+{} house is very big.|かれらの 家は とても 大きいです。|Their|They|Them|Theirs
+Look at {}.|わたしたちを 見て。|us|we|our|ours
+#g|there|〜が あります
+{} is a dog in the garden.|にわに 犬が 1ぴき います。|There|It|That|This
+There {} five apples on the table.|テーブルの 上に りんごが 5こ あります。|are|is|am|be
+{} there a station near here?|この 近くに えきは ありますか。|Is|Are|Do|Does
+#g|plural|1つ？ たくさん？
+I have two {}.|わたしは ねこを 2ひき かっています。|cats|cat|cates|catz
+She has three {}.|かのじょには きょうだいが 3人 います。|brothers|brother|brotheres|brothers'
+I want some {}.|クッキーが いくつか ほしいです。|cookies|cookie|cookys|cookiees
+There are many {} in the park.|こうえんに たくさんの 人が います。|people|person|peoples|persons
+#g|order|しなさい・しましょう
+{} your textbook, please.|きょうかしょを ひらいて ください。|Open|Opens|Opening|To open
+{} play soccer together.|いっしょに サッカーを しましょう。|Let's|Let|Lets|Let us to
+{} run in the classroom.|きょうしつで はしっては いけません。|Don't|Not|No|Doesn't
+{} quiet, please.|しずかに して ください。|Be|Is|Are|Do
