@@ -806,8 +806,9 @@
   function hatchInto(el, m, isNew) {
     el.innerHTML = Mon.art(m, 'cheer') +
       '<div class="nm-name">' + esc(m.name) + '</div>' +
-      '<div class="nm-tag">' + (isNew ? 'なかまに なった！ ' : 'ダブり → コイン +20 ') +
-      '・' + Mon.TYPE[m.type].label + 'タイプ ・' + Mon.RARE_LABEL[m.rare] + '</div>';
+      '<div class="nm-tag">' + (isNew ? 'なかまに なった！' : 'ダブり → コイン +20') + '<br>' +
+      Mon.TYPE[m.type].em + ' ' + Mon.TYPE[m.type].label + 'タイプ ・ ' +
+      '★'.repeat(m.rare) + '</div>';
   }
 
   function buyEgg() {

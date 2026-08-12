@@ -10,7 +10,7 @@ The park is {} my house.|こうえんは わたしの 家の 近くです。|nea
 The ball is {} the chair.|ボールは いすの うしろに あります。|behind|near|on|in
 The bank is {} the shop and the school.|ぎんこうは みせと 学校の あいだに あります。|between|near|behind|under
 I put the cup {} the desk.|コップを つくえの 上に おきました。|on|in|at|by
-Look at the bird {} the tree.|木の 上の 鳥を 見て。|in|of|to|for
+Look at the picture {} the wall.|かべに かかった 絵を 見て。|on|of|to|for
 My father is {} the kitchen.|ちちは だいどころに います。|in|on|at|by
 The dog sleeps {} my bed.|犬は わたしの ベッドの 下で ねます。|under|on|in|near
 Come and stand {} the door.|ドアの そばに 立って きて。|by|of|for|from

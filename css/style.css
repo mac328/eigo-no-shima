@@ -254,20 +254,20 @@ html, body {
 /* =========================================================
    けっか画面
    ========================================================= */
-#result { padding: 2rem; text-align: center; }
-#result.on { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-#rTitle { font-size: 3rem; font-weight: 800; color: #fff; text-shadow: 0 .2rem 0 rgba(10,52,65,.35); }
-#rStats { display: flex; gap: 1.2rem; margin: 1.4rem 0; }
+#result { padding: 1.2rem 2rem; text-align: center; }
+#result.on { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; }
+#rTitle { font-size: 2.6rem; font-weight: 800; color: #fff; text-shadow: 0 .2rem 0 rgba(10,52,65,.35); }
+#rStats { display: flex; gap: 1rem; margin: .8rem 0 .4rem; }
 #rStats .stat {
   background: rgba(255,255,255,.92); border-radius: var(--round); box-shadow: var(--shadow-md);
-  padding: .9rem 1.8rem; min-width: 9rem;
+  padding: .7rem 1.6rem; min-width: 8.5rem;
 }
-#rStats .stat b { display: block; font-family: var(--font-en); font-size: 2.6rem; line-height: 1.1; color: var(--coral); }
+#rStats .stat b { display: block; font-family: var(--font-en); font-size: 2.3rem; line-height: 1.1; color: var(--coral); }
 #rStats .stat span { font-size: 1.05rem; font-weight: 700; color: var(--ink-soft); }
 
-#eggBox { margin: .6rem 0 1.2rem; display: grid; place-items: center; height: 15rem; width: 100%; }
+#eggBox { margin: .4rem 0 .8rem; display: grid; place-items: center; height: 14rem; width: 100%; }
 #egg {
-  font-family: var(--font-emoji); font-size: 9rem; cursor: pointer; line-height: 1;
+  font-family: var(--font-emoji); font-size: 8rem; cursor: pointer; line-height: 1;
   filter: drop-shadow(0 .5rem .8rem rgba(0,0,0,.3));
 }
 #egg.shake { animation: shake .5s ease-in-out infinite; }
@@ -275,12 +275,15 @@ html, body {
   0%,100% { transform: rotate(-7deg) } 50% { transform: rotate(7deg) }
 }
 #eggHint { color: #fff; font-weight: 700; font-size: 1.3rem; margin-top: .4rem; }
-#newMon { display: none; flex-direction: column; align-items: center; gap: .3rem; }
+#newMon { display: none; flex-direction: column; align-items: center; gap: .15rem; }
 #newMon.on { display: flex; animation: pop .5s cubic-bezier(.2,1.6,.4,1); }
-#newMon .art { width: 12.5rem; height: 12.5rem; }
-#newMon .art img { max-height: 12.5rem; }
-#newMon .nm-name { color: #fff; font-size: 1.8rem; font-weight: 800; }
-#newMon .nm-tag { color: var(--mango); font-size: 1.15rem; font-weight: 700; }
+#newMon .art { width: 9.5rem; height: 9.5rem; }
+#newMon .art img { max-height: 9.5rem; }
+#newMon .nm-name { color: #fff; font-size: 1.7rem; font-weight: 800; }
+#newMon .nm-tag {
+  color: var(--mango); font-size: 1.1rem; font-weight: 700; line-height: 1.4;
+  max-width: 34rem; padding: 0 .5rem;
+}
 
 /* =========================================================
    ずかん
@@ -423,9 +426,15 @@ svg.art .art-in { transform-box: fill-box; transform-origin: 50% 92%; }
 #dexInfo {
   position: absolute; inset: 0; z-index: 25; display: none;
   background: rgba(8, 44, 55, .93); backdrop-filter: blur(4px);
-  padding: 1.4rem 2rem; gap: 1.8rem; align-items: center;
+  padding: 1.4rem 2rem; gap: 1.8rem;
+  align-items: center; justify-content: center;   /* ← 最初から 中央に */
 }
-#dexInfo.on { display: flex; animation: pop .3s cubic-bezier(.2, 1.4, .4, 1); }
+#dexInfo.on { display: flex; animation: diPop .28s cubic-bezier(.2, 1.4, .4, 1); }
+/* 位置は 動かさず、大きさと こさ だけ 変えます（左から 動いて 見えないように） */
+@keyframes diPop {
+  from { opacity: 0; transform: scale(.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
 #diArt { flex: 0 0 auto; width: 17rem; height: 17rem; }
 #diArt .art img { max-height: 17rem; }
 #diBody { flex: 1 1 auto; color: #fff; max-width: 40rem; }
