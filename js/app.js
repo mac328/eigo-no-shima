@@ -347,7 +347,7 @@
   function qOrder(o) {
     return {
       kind: 'order', orderId: o.id, cat: o.grp,
-      label: 'ことばを ならべて 文を つくろう',
+      label: '下の ブロックを タップして、上の わくに ならべよう',
       tokens: o.tokens, tail: o.tail,
       sub: o.ja, answer: o.en, answerJa: o.ja,
       sayId: o.aid, sayText: o.en
@@ -511,9 +511,24 @@
     startRound();
   }
 
+  var ROUND_TIP = {
+    'ブロックパズル': 'ことばを ならべて 文を つくろう！',
+    'あなうめマシン': 'あなに 入る ことばを えらぼう！',
+    'ことばバトル': 'えと 日本語から 英語を あてよう！',
+    'みみたんてい': 'よく 聞いて こたえよう！',
+    'しあげの みなと': 'さいごの しあげ！'
+  };
+
   function startRound() {
     var r = G.rounds[G.ri];
     $('#roundName').textContent = r.name;
+    var tip = ROUND_TIP[r.name];
+    if (tip) {
+      var t = $('#roundTip');
+      t.innerHTML = '<b>' + esc(r.name) + '</b><span>' + esc(tip) + '</span>';
+      t.classList.add('on');
+      setTimeout(function () { t.classList.remove('on'); }, 1400);
+    }
     $('#dots').innerHTML = r.qs.map(function () { return '<i></i>'; }).join('');
     G.qi = 0;
     // 音声の さきよみ
@@ -531,27 +546,36 @@
 
     $('#qLabel').textContent = q.label;
     var em = $('#qEmoji'), tx = $('#qText'), pb = $('#playBtn');
-    var cz = $('#qCloze'), sub = $('#qSub'), slot = $('#slots');
+    var cz = $('#qCloze'), sub = $('#qSub'), slot = $('#slots'), box = $('#choices');
 
-    em.hidden = !q.emoji;
-    if (q.emoji) em.textContent = q.emoji;
-    tx.hidden = !q.text;
-    if (q.text) { tx.textContent = q.text; tx.className = q.textCls || ''; }
-    pb.hidden = !q.play;
-    pb.classList.toggle('ring', !!q.play);
-    cz.hidden = !q.clozeHtml;
-    if (q.clozeHtml) cz.innerHTML = q.clozeHtml;
-    sub.hidden = !q.sub;
-    if (q.sub) sub.textContent = q.sub;
-    slot.hidden = q.kind !== 'order';
+    // まず ぜんぶ 消してから、いる ものだけ 出します
+    // （前の もんだいの 表示が のこらないように）
+    em.hidden = true; em.textContent = '';
+    tx.hidden = true; tx.textContent = ''; tx.className = '';
+    cz.hidden = true; cz.innerHTML = '';
+    sub.hidden = true; sub.textContent = '';
+    pb.hidden = true; pb.classList.remove('ring');
+    slot.hidden = true; slot.innerHTML = '';
+    box.hidden = true; box.innerHTML = '';
+    $('#qCard').classList.remove('slim');
 
-    var box = $('#choices');
-    if (q.kind === 'order') { buildOrderUI(q); return; }
-    box.hidden = false;
-    box.className = q.three ? 'c3' : 'c4';
-    box.innerHTML = q.choices.map(function (c, i) {
-      return '<button class="choice ' + (c.cls || '') + '" data-i="' + i + '">' + c.html + '</button>';
-    }).join('');
+    if (q.emoji) { em.hidden = false; em.textContent = q.emoji; }
+    if (q.text) { tx.hidden = false; tx.textContent = q.text; tx.className = q.textCls || ''; }
+    if (q.clozeHtml) { cz.hidden = false; cz.innerHTML = q.clozeHtml; }
+    if (q.sub) { sub.hidden = false; sub.textContent = q.sub; }
+    if (q.play) { pb.hidden = false; pb.classList.add('ring'); }
+
+    if (q.kind === 'order') {
+      $('#qCard').classList.add('slim');
+      slot.hidden = false;
+      buildOrderUI(q);
+    } else {
+      box.hidden = false;
+      box.className = q.three ? 'c3' : 'c4';
+      box.innerHTML = q.choices.map(function (c, i) {
+        return '<button class="choice ' + (c.cls || '') + '" data-i="' + i + '">' + c.html + '</button>';
+      }).join('');
+    }
 
     $('#feedback').classList.remove('on');
     $('#comboTag').classList.toggle('on', G.combo >= 2);
@@ -565,14 +589,22 @@
 
   function buildOrderUI(q) {
     OD = { picked: [], rest: shuffle(q.tokens.map(function (t, i) { return { t: t, i: i }; })) };
-    $('#choices').hidden = true;
+    Store.state.orderSeen = (Store.state.orderSeen || 0) + 1;
+    Store.save();
     renderOrder(q);
   }
 
   function renderOrder(q) {
     var slot = $('#slots');
     var need = q.tokens.length;
-    var html = '<div class="slotline">';
+    var st = Store.state;
+    var html = '';
+    // はじめの 5回だけ 使いかたを 出します
+    if ((st.orderSeen || 0) < 5 && !OD.picked.length) {
+      html += '<div class="howto">下の ことばを タップすると、上の わくに 入るよ！<br>' +
+        'ぜんぶ 入れたら「できた！」を おそう。</div>';
+    }
+    html += '<div class="slotline">';
     for (var i = 0; i < need; i++) {
       var p = OD.picked[i];
       html += p
@@ -583,9 +615,11 @@
     html += '<div class="bank">' + OD.rest.map(function (b, i) {
       return '<button class="blk" data-bank="' + i + '">' + esc(b.t) + '</button>';
     }).join('') + '</div>';
+    var left = need - OD.picked.length;
     html += '<div class="obtn">' +
-      '<button class="btn ghost" id="orderUndo">1つ もどす</button>' +
-      '<button class="btn mango" id="orderGo"' + (OD.picked.length < need ? ' disabled' : '') + '>できた！</button>' +
+      '<button class="btn ghost" id="orderUndo"' + (OD.picked.length ? '' : ' disabled') + '>1つ もどす</button>' +
+      '<button class="btn mango" id="orderGo"' + (left ? ' disabled' : '') + '>' +
+      (left ? 'あと ' + left + 'こ' : 'できた！') + '</button>' +
       '</div>';
     slot.innerHTML = html;
   }

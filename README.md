@@ -167,6 +167,14 @@ node tools/test_order_logic.js  # ならびかえの正誤判定
 node tools/test_shield.js       # 連続日数のおまもり
 node tools/test_dex.js          # 図鑑・詳細画面・あいぼう
 node tools/test_parent.js       # 保護者ページ
+node tools/test_screen.js       # 前の問題の表示が残っていないか
 node tools/check_css.js         # 画像のサイズ指定
 node tools/check_listen.js      # 純リスニングの絵文字
+node tools/check_visibility.js  # hidden が効かない要素の検出
 ```
+
+### CSS の注意点
+
+`display: flex` や `grid` を指定した要素は、**`hidden` 属性だけでは消えません**。
+そのため `[hidden] { display: none !important; }` を全体にかけています。
+この行を消すと、前の問題の表示が残るバグが再発します（`check_visibility.js` が検出します）。

@@ -32,6 +32,10 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
+/* hidden は かならず 消えるようにします。
+   （display: flex / grid を 指定した 要素は hidden だけでは 消えません） */
+[hidden] { display: none !important; }
+
 html, body {
   width: 100%; height: 100%; overflow: hidden;
   background: var(--sea-deep);
@@ -158,7 +162,7 @@ html, body {
 /* =========================================================
    ゲーム画面
    ========================================================= */
-#game { display: none; flex-direction: column; padding: 1.1rem 1.6rem 1.4rem; }
+#game { display: none; flex-direction: column; padding: .9rem 1.4rem 1rem; overflow: hidden; }
 #game.on { display: flex; }
 
 #gameTop { display: flex; align-items: center; gap: .9rem; margin-bottom: .5rem; }
@@ -181,11 +185,13 @@ html, body {
 @keyframes bump { 0% { transform: scale(1.5) } 100% { transform: scale(1) } }
 
 #qCard {
-  flex: 0 0 auto; background: rgba(255,255,255,.94); border-radius: var(--round);
-  box-shadow: var(--shadow-md); padding: 1rem 1.4rem;
+  flex: 0 1 auto; background: rgba(255,255,255,.94); border-radius: var(--round);
+  box-shadow: var(--shadow-md); padding: .9rem 1.4rem;
   display: flex; align-items: center; justify-content: center; gap: 1.4rem;
-  height: 13.5rem; margin-bottom: 1rem; position: relative; overflow: hidden;
+  height: 12.5rem; min-height: 8rem; margin-bottom: .8rem; position: relative; overflow: hidden;
 }
+/* ならびかえの ときは 問題文が みじかいので カードを 小さく */
+#qCard.slim { height: 7.5rem; }
 #qLabel {
   position: absolute; top: .7rem; left: 1.1rem;
   font-size: 1.05rem; font-weight: 700; color: var(--ink-soft);
@@ -447,10 +453,10 @@ svg.art .art-in { transform-box: fill-box; transform-origin: 50% 92%; }
 }
 #partnerHome .art img { max-height: 11rem; }
 #partnerGame {
-  position: absolute; right: .8rem; bottom: .8rem; width: 8rem; height: 8rem;
-  pointer-events: none; z-index: 3; opacity: .96;
+  position: absolute; right: .9rem; top: 3.2rem; width: 6.4rem; height: 6.4rem;
+  pointer-events: none; z-index: 3; opacity: .92;
 }
-#partnerGame .art img { max-height: 8rem; }
+#partnerGame .art img { max-height: 6.4rem; }
 #game { position: relative; }
 
 /* =========================================================
@@ -470,21 +476,22 @@ svg.art .art-in { transform-box: fill-box; transform-origin: 50% 92%; }
 }
 @keyframes blankPulse { 0%,100% { opacity: 1 } 50% { opacity: .62 } }
 #qSub {
-  position: absolute; left: 0; right: 0; bottom: .5rem;
-  text-align: center; font-size: 1.25rem; font-weight: 700; color: var(--ink-soft);
-  padding: 0 1rem;
+  position: absolute; left: 0; right: 0; bottom: .45rem;
+  text-align: center; font-size: 1.2rem; font-weight: 700; color: var(--ink-soft);
+  padding: 0 1rem; pointer-events: none;
 }
+#qCloze { margin-bottom: 1.6rem; }
 
 /* =========================================================
    ブロックパズル（ならびかえ）
    ========================================================= */
-#slots { flex: 1 1 auto; display: flex; flex-direction: column; gap: .7rem; }
+#slots { flex: 1 1 auto; display: flex; flex-direction: column; gap: .6rem; justify-content: center; }
 #slots[hidden] { display: none; }
 
 .slotline {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45rem;
   background: rgba(255,255,255,.14); border: .2rem dashed rgba(255,255,255,.45);
-  border-radius: var(--round); padding: .7rem .9rem; min-height: 5.2rem;
+  border-radius: var(--round); padding: .6rem .8rem; min-height: 4.6rem;
 }
 .slotline .tail { color: #fff; font-family: var(--font-en); font-size: 2rem; font-weight: 700; }
 .rightline {
@@ -493,21 +500,21 @@ svg.art .art-in { transform-box: fill-box; transform-origin: 50% 92%; }
 }
 
 .bank {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem;
-  min-height: 4.4rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 4rem;
 }
 
 .blk {
-  font-family: var(--font-en); font-weight: 700; font-size: 1.75rem;
-  background: var(--sand); color: var(--ink); border: none; border-radius: .9rem;
-  box-shadow: var(--shadow-md); padding: .55rem 1.1rem; min-height: 3.4rem; cursor: pointer;
+  font-family: var(--font-en); font-weight: 700; font-size: 1.6rem;
+  background: var(--sand); color: var(--ink); border: none; border-radius: .8rem;
+  box-shadow: var(--shadow-md); padding: .45rem 1rem; min-height: 3.1rem; cursor: pointer;
   transition: transform .09s, box-shadow .09s;
 }
 .blk:active { transform: translateY(.25rem); box-shadow: 0 .1rem 0 rgba(10,52,65,.3); }
 .blk:focus-visible { outline: .3rem solid var(--mango); outline-offset: .2rem; }
 .blk.put { background: var(--lagoon); }
 .blk.hole {
-  display: inline-block; min-width: 5rem; height: 3.4rem;
+  display: inline-block; min-width: 4.4rem; height: 3.1rem;
   background: rgba(255,255,255,.16); border-radius: .9rem; box-shadow: none;
 }
 .blk[disabled] { cursor: default; opacity: .9; }
@@ -517,3 +524,21 @@ svg.art .art-in { transform-box: fill-box; transform-origin: 50% 92%; }
 .obtn .btn[disabled] { opacity: .4; cursor: default; }
 
 #homeSub .btn { font-size: 1.15rem; padding: 0 1.1rem; }
+
+/* ラウンドの はじめに 出る 案内 */
+#roundTip {
+  position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%) scale(.85);
+  z-index: 12; pointer-events: none; opacity: 0; transition: opacity .2s, transform .25s;
+  background: rgba(10, 52, 65, .93); color: #fff; border-radius: 1.4rem;
+  padding: 1.4rem 2.6rem; text-align: center; box-shadow: var(--shadow-md);
+}
+#roundTip.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+#roundTip b { display: block; font-size: 2.2rem; font-weight: 800; color: var(--mango); }
+#roundTip span { display: block; font-size: 1.35rem; font-weight: 700; margin-top: .3rem; }
+
+/* ならびかえの つかいかた */
+.howto {
+  text-align: center; color: #fff; font-size: 1.2rem; font-weight: 700; line-height: 1.6;
+  background: rgba(255, 192, 61, .22); border: .15rem solid rgba(255, 192, 61, .5);
+  border-radius: .9rem; padding: .5rem .9rem;
+}
