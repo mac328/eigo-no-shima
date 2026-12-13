@@ -1,149 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0A3441">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>えいごの島 ぼうけんクエスト</title>
-<link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>えいごの島 - 小学生の英語ぼうけん</title>
+<meta name="description" content="小学生が、聞いて・読んで、英語のことばを一つずつ覚えていく学習アプリ。広告なし・記録は端末の中だけ。">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: light; }
+  body {
+    margin: 0; padding: 32px 18px 64px;
+    background: #F2FAFC; color: #0F3B47;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+                 "Noto Sans JP", "Yu Gothic", sans-serif;
+    line-height: 1.9; font-size: 16px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 28px; }
+  header img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 6px 18px rgba(17,86,107,.18); }
+  h1 { font-size: 28px; line-height: 1.4; margin: 16px 0 2px; }
+  .sub { color: #4C7682; font-size: 16px; margin: 0; }
+  .lead { background: #fff; border-radius: 14px; padding: 16px 18px; margin: 0 0 8px; }
+  h2 {
+    font-size: 18px; margin: 34px 0 10px; padding-bottom: 6px;
+    border-bottom: 2px solid #24B9E5;
+  }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 1.4em; }
+  li { margin-bottom: 8px; }
+  a { color: #11566B; word-break: break-all; }
+  .soon { text-align: center; background: #fff; border: 2px dashed #8CCBD6; border-radius: 14px; padding: 14px; }
+  .note { color: #4C7682; font-size: 14px; }
+  footer {
+    margin-top: 44px; padding-top: 18px;
+    border-top: 1px solid #CDE6EC; color: #4C7682; font-size: 14px;
+  }
+</style>
 </head>
 <body>
+<div class="wrap">
 
-<div id="sky"></div>
+<header>
+  <img src="icon.svg" alt="えいごの島のアイコン">
+  <h1>えいごの島</h1>
+  <p class="sub">小学生の英語ぼうけん</p>
+</header>
 
-<div id="stage">
+<p class="lead">
+英語をはじめたばかりの小学生が、島をぼうけんしながら、
+英語のことばを<strong>聞いて・読んで</strong>、一つずつ覚えていく学習アプリです。
+英検5級レベルの単語・会話・文を、毎日少しずつ練習します。
+</p>
 
-  <!-- ================= ホーム ================= -->
-  <section id="home" class="screen">
-    <div id="homeTop">
-      <div id="title">えいごの島<small>BOUKEN QUEST</small></div>
-      <div class="pill" id="streakPill"><span class="em">🔥</span><span class="num" id="streakNum">0</span>日</div>
-      <div class="pill" id="shieldPill" hidden><span class="em">🛡️</span><span class="num" id="shieldNum">0</span></div>
-      <div class="pill" id="coinPill"><span class="em">🪙</span><span class="num" id="coinNum">0</span></div>
-      <div class="pill" id="monPill"><span class="em">📖</span><span class="num" id="monNum">0</span>/24</div>
-    </div>
+<h2>このアプリのとくちょう</h2>
+<ul>
+  <li><strong>「覚えた」を正直に数えます。</strong>
+      ことばごとに、音だけで分かるか・文字だけで分かるかを別々に記録し、
+      日をあけても両方できたときに「覚えた」とします。</li>
+  <li><strong>忘れかけたころに、もう一度出します。</strong>
+      まちがえたことばや、しばらく見ていないことばを先に復習します。</li>
+  <li><strong>保護者の方が、伸びを図で確かめられます。</strong>
+      保護者ページで、いま覚えている単語の数、聞く力・読む力、苦手な分野が一目で分かります。</li>
+  <li><strong>試験と同じ形の問題もあります。</strong>
+      会話の聞きとり、文の穴うめ、ならべかえ、時刻や日付の聞きとりなど。</li>
+  <li><strong>ぼうけんは、覚えたことばで進みます。</strong>
+      地図の先へ進めるのは、毎日の学習で身についたぶんだけ。1日数分ずつ続けられます。</li>
+</ul>
 
-    <div id="island"></div>
-    <div id="speech">こんにちは！ぼくは モコ。</div>
-    <div id="mokoWrap"></div>
-    <div id="partnerHome"></div>
+<h2>安心してお使いいただくために</h2>
+<ul>
+  <li>広告はありません。</li>
+  <li>学習の記録は端末の中だけに保存し、外へ送りません。アカウントの登録もありません。</li>
+  <li>無料で遊べる範囲があり、続きは<strong>1回だけの購入（買い切り）</strong>で開きます。月ごとの支払いはありません。</li>
+  <li>くわしくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</li>
+</ul>
 
-    <div id="homeBottom">
-      <button id="goBtn" class="btn">きょうの ぼうけん</button>
-      <div id="homeSub">
-        <button id="dexBtn" class="btn ghost">ずかん</button>
-        <button id="reviseBtn" class="btn ghost">にがてノート</button>
-        <button id="examBtn" class="btn ghost">ちょうせんテスト</button>
-      </div>
-    </div>
+<h2>入手方法</h2>
+<p class="soon">Google Play・Amazon アプリストア（Fire タブレット）で公開の準備中です。</p>
 
-    <div id="daysLeft" hidden><span class="num" id="daysNum">--</span>えいけんまで</div>
-  </section>
+<h2>お問い合わせ</h2>
+<p>328 Studio<br>
+メール：<a href="mailto:app@328.ne.jp">app@328.ne.jp</a></p>
 
-  <!-- ================= ゲーム ================= -->
-  <section id="game" class="screen">
-    <div id="gameTop">
-      <div id="roundName">ことばバトル</div>
-      <div id="dots"></div>
-      <div id="comboTag"></div>
-      <button id="quitBtn" class="btn ghost" style="font-size:1.1rem;min-height:2.6rem;padding:0 1rem">やめる</button>
-    </div>
+<p class="note">「英検」は、公益財団法人 日本英語検定協会の登録商標です。本アプリは同協会の承認や推奨を受けたものではありません。</p>
 
-    <div id="qCard">
-      <div id="qLabel"></div>
-      <div id="qEmoji" hidden></div>
-      <div id="qText" hidden></div>
-      <div id="qCloze" hidden></div>
-      <button id="playBtn" hidden>🔊</button>
-      <div id="qSub" hidden></div>
-    </div>
-
-    <div id="choices" class="c4"></div>
-    <div id="slots" hidden></div>
-
-    <div id="partnerGame"></div>
-    <div id="roundTip"></div>
-
-    <div id="feedback">
-      <div id="fbMoko"></div>
-      <div id="fbText"></div>
-      <button id="fbNext" class="btn mango">つぎへ</button>
-    </div>
-  </section>
-
-  <!-- ================= けっか ================= -->
-  <section id="result" class="screen">
-    <div id="rTitle">クリア！</div>
-    <div id="rStats">
-      <div class="stat"><b id="rRight">0</b><span>できた もんだい</span></div>
-      <div class="stat"><b id="rCombo">0</b><span>さいこう れんぞく</span></div>
-      <div class="stat"><b id="rCoin">0</b><span>もらった コイン</span></div>
-    </div>
-    <div id="eggBox">
-      <div id="eggArea">
-        <div id="egg">🥚</div>
-        <div id="eggHint">たまごを タップ！</div>
-      </div>
-      <div id="newMon"></div>
-    </div>
-    <button id="homeBtn" class="btn leaf" style="font-size:1.9rem;min-height:4.5rem;padding:0 3rem">ホームへ もどる</button>
-  </section>
-
-  <!-- ================= ずかん ================= -->
-  <section id="dex" class="screen">
-    <div class="head">
-      <h2>モンスターずかん</h2>
-      <div class="pill"><span class="em">📖</span><span class="num" id="dexCount">0</span>/24</div>
-      <div class="pill"><span class="em">🪙</span><span class="num" id="dexCoin">0</span></div>
-      <button class="btn mango" id="buyEggBtn" style="font-size:1.15rem;min-height:2.9rem">たまごを かう 🪙100</button>
-      <button class="btn ghost backHome">もどる</button>
-    </div>
-    <div id="dexGrid"></div>
-    <div id="dexPop"></div>
-    <div id="dexInfo">
-      <div id="diArt"></div>
-      <div id="diBody">
-        <div id="diNo"></div>
-        <div id="diName"></div>
-        <div id="diTags"></div>
-        <div id="diRows"></div>
-        <div id="diNote"></div>
-        <div id="diBtns">
-          <button class="btn leaf" id="partnerBtn">あいぼうに する</button>
-          <button class="btn ghost" id="diClose">とじる</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ほごしゃページ ================= -->
-  <section id="parent" class="screen">
-    <div class="head">
-      <h2>保護者ページ</h2>
-      <button class="btn ghost backHome" style="background:#11566B;border:none;color:#fff">もどる</button>
-    </div>
-    <div id="pBody"></div>
-  </section>
-
+<footer>
+  <a href="privacy.html">プライバシーポリシー</a><br>
+  © 2026 328 Studio
+</footer>
 </div>
-
-<div id="rotate"><div><span class="big">🔄</span>タブレットを よこむきに してね</div></div>
-<div id="boot" class="on">
-  <div>
-    よみこみ中…
-    <div class="barwrap"><i id="bootBar"></i></div>
-  </div>
-</div>
-
-<script src="js/monsters.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/store.js"></script>
-<script src="js/app.js"></script>
 </body>
 </html>
